@@ -419,6 +419,24 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .modal-links { display: grid; gap: 8px; }
 .modal-links a { min-height: 48px; display: grid; place-items: center; border: 1px solid var(--line-light); border-radius: 999px; }
 .modal-links a:hover { background: var(--graphite); color: var(--ivory); }
+.subscribe-form { display: grid; gap: 10px; margin-top: 24px; }
+.subscribe-form[hidden] { display: none; }
+.subscribe-form label { font-size: .9rem; font-weight: 600; }
+.subscribe-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--champagne);
+  background: var(--white);
+  color: var(--graphite);
+  font: inherit;
+}
+.subscribe-form button { margin-top: 10px; }
+.subscribe-form button:disabled { opacity: .65; cursor: wait; }
+.subscribe-status { margin: 16px 0 0; }
+.subscribe-status:empty { margin: 0; }
 
 @media (max-width: 1023px) {
   .shell { width: min(calc(100% - 36px), var(--shell)); }

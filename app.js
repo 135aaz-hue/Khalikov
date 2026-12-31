@@ -42,8 +42,13 @@
       contactTitle: "Связаться и сотрудничать",
       contactText: "Контактные данные для сотрудничества уточняются.",
       switchLanguage: "Сменить язык", subscribeTitle: "Будьте в курсе",
-      subscribeText: "Подписаться на рассылку", subscribeButton: "Подписаться на рассылку",
-      subscribeInfo: "Новые релизы и анонсы концертов",
+      subscribeText: "Подписка на рассылку", subscribeButton: "Хочу быть в курсе",
+      subscribeInfo: "Получайте анонсы концертов и новых релизов Ростислава Халикова по электронной почте.",
+      subscribeEmail: "Электронная почта", subscribeSending: "Отправляем…",
+      subscribeSuccess: "Вы подписаны на рассылку. Спасибо!",
+      subscribeInvalid: "Проверьте адрес электронной почты.",
+      subscribeError: "Не удалось оформить подписку. Попробуйте ещё раз позже.",
+      subscribeLocal: "Для отправки формы откройте сайт на сервере с поддержкой PHP.",
       noUpcoming: "Новые даты выступлений будут объявлены позже. Следите за обновлениями.",
       noResults: "Ничего не найдено", resetFilter: "Показать все",
       listen: "Слушать", choosePlatform: "Выбрать платформу",
@@ -64,10 +69,7 @@
       previousAlbum: "Предыдущий альбом", nextAlbum: "Следующий альбом",
       socialTitle: "Соц сети", vkName: "ВКонтакте",
       openMenu: "Открыть меню", closeMenu: "Закрыть меню", closeModal: "Закрыть",
-      copyright: "© 2026 Rostislav Khalikov. Все права защищены.",
-      subscribeModalTitle: "Следите за обновлениями",
-      subscribeModalText: "На официальном YouTube-канале можно узнать о новых релизах и концертных анонсах.",
-      openYouTube: "Открыть YouTube"
+      copyright: "© 2026 Rostislav Khalikov. Все права защищены."
     },
     en: {
       artistName: "Rostislav Khalikov",
@@ -92,8 +94,13 @@
       contactTitle: "Get in touch",
       contactText: "Contact details for collaboration are being confirmed.",
       switchLanguage: "Switch language", subscribeTitle: "Stay updated",
-      subscribeText: "Subscribe to announcements", subscribeButton: "Subscribe",
-      subscribeInfo: "New releases and concert announcements",
+      subscribeText: "Newsletter", subscribeButton: "Keep me updated",
+      subscribeInfo: "Get concert announcements and news about Rostislav Khalikov’s latest releases by email.",
+      subscribeEmail: "Email address", subscribeSending: "Submitting…",
+      subscribeSuccess: "Thank you for subscribing!",
+      subscribeInvalid: "Please check your email address.",
+      subscribeError: "We couldn’t complete your subscription. Please try again later.",
+      subscribeLocal: "Open the site on a PHP-enabled server to submit this form.",
       noUpcoming: "New concert dates will be announced soon. Stay tuned.",
       noResults: "Nothing found", resetFilter: "Show all",
       listen: "Listen", choosePlatform: "Choose platform",
@@ -114,10 +121,7 @@
       previousAlbum: "Previous album", nextAlbum: "Next album",
       socialTitle: "Social media", vkName: "VK",
       openMenu: "Open menu", closeMenu: "Close menu", closeModal: "Close",
-      copyright: "© 2026 Rostislav Khalikov. All rights reserved.",
-      subscribeModalTitle: "Stay updated",
-      subscribeModalText: "Use the official YouTube channel for new releases and concert announcements.",
-      openYouTube: "Open YouTube"
+      copyright: "© 2026 Rostislav Khalikov. All rights reserved."
     }
   };
 
@@ -151,7 +155,7 @@
 
   const scores = [];
   const scoresCatalogUrl = "https://khalikov.taplink.ws";
-  const newsletterUrl = "";
+  const newsletterUrl = "subscribe.php";
   const youtubeUrl = "https://www.youtube.com/@RostislavKhalikov";
 
   const socialLinks = [
@@ -434,13 +438,11 @@
     });
 
     const upcomingContainer = document.getElementById("upcoming-concerts");
-    if (!upcoming.length) {
-      upcomingContainer.innerHTML =
-        '<div class="empty-state"><p>' + t("noUpcoming") + '</p>' +
-        '<button class="button button-light" type="button" data-subscribe>' + t("subscribeTitle") + '</button></div>';
-    } else {
-      upcomingContainer.innerHTML = upcoming.map(concertCard).join("");
-    }
+    const subscribeButton = '<button class="button button-light" type="button" data-subscribe aria-haspopup="dialog">' +
+      t("subscribeTitle") + '</button>';
+    upcomingContainer.innerHTML = upcoming.length
+      ? upcoming.map(concertCard).join("") + subscribeButton
+      : '<div class="empty-state"><p>' + t("noUpcoming") + '</p>' + subscribeButton + '</div>';
     archive.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     document.getElementById("concert-archive").innerHTML =
       archive.length ? archive.map(concertCard).join("") :
@@ -505,11 +507,56 @@
 
   function openSubscriptionModal(trigger) {
     openModal(
-      '<h2 id="modal-title">' + t(newsletterUrl ? "subscribeText" : "subscribeModalTitle") + '</h2>' +
-      '<p>' + t(newsletterUrl ? "subscribeInfo" : "subscribeModalText") + '</p>' +
-      '<div class="modal-links"><a href="' + escapeHtml(newsletterUrl || youtubeUrl) + '" ' + externalAttrs + '>' + t(newsletterUrl ? "subscribeButton" : "openYouTube") + '</a></div>',
+      '<h2 id="modal-title">' + t("subscribeText") + '</h2>' +
+      '<p>' + t("subscribeInfo") + '</p>' +
+      '<form class="subscribe-form" action="' + escapeHtml(newsletterUrl) + '" method="post">' +
+      '<label for="subscribe-email">' + t("subscribeEmail") + '</label>' +
+      '<input id="subscribe-email" type="email" name="email" autocomplete="email" maxlength="254" required>' +
+      '<button class="button button-dark" type="submit">' + t("subscribeButton") + '</button>' +
+      '</form><p class="subscribe-status" role="status"></p>',
       trigger
     );
+    const form = document.querySelector(".subscribe-form");
+    const email = form.elements.email;
+    const submit = form.querySelector("button");
+    const status = document.querySelector(".subscribe-status");
+    email.focus();
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      if (location.protocol === "file:") {
+        status.textContent = t("subscribeLocal");
+        return;
+      }
+      status.textContent = "";
+      submit.disabled = true;
+      email.readOnly = true;
+      submit.textContent = t("subscribeSending");
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.value.trim() })
+        });
+        if (response.status === 422) {
+          status.textContent = t("subscribeInvalid");
+          email.focus();
+        } else if (response.ok && (await response.json()).subscribed === true) {
+          form.hidden = true;
+          status.textContent = t("subscribeSuccess");
+          if (form.isConnected) document.querySelector(".modal-close").focus();
+        } else {
+          status.textContent = t("subscribeError");
+        }
+      } catch {
+        status.textContent = t("subscribeError");
+      } finally {
+        submit.disabled = false;
+        email.readOnly = false;
+        submit.textContent = t("subscribeButton");
+      }
+    });
   }
 
   function renderNumbers() {
@@ -609,7 +656,8 @@
     if (event.key !== "Tab") return;
     const modal = document.getElementById("modal");
     if (!modal.classList.contains("open")) return;
-    const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter((element) => !element.closest("[hidden]"));
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
