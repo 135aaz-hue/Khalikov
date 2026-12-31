@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Cover placeholder">
+  <rect width="800" height="800" fill="#292929"/>
+  <circle cx="400" cy="400" r="245" fill="none" stroke="#A69B85" stroke-width="2"/>
+  <circle cx="400" cy="400" r="164" fill="none" stroke="#68655F" stroke-width="2"/>
+  <circle cx="400" cy="400" r="82" fill="#141414"/>
+  <text x="400" y="685" fill="#F1EFE9" font-family="Georgia, serif" font-size="34" text-anchor="middle" letter-spacing="8">KHALIKOV</text>
+</svg>

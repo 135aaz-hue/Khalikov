@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Rostislav Khalikov — Official Website</title>
+  <meta name="description" content="Официальный сайт композитора, пианиста и саундпродюсера Ростислава Халикова.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="topbar" id="topbar">
+    <div class="shell nav-shell">
+      <a class="brand" href="#home" aria-label="KHALIKOV — к началу">KHALIKOV</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a href="#music" data-i18n="navMusic">Музыка</a>
+        <a href="#numbers" data-i18n="navNumbers">Языком цифр</a>
+        <a href="#live" data-i18n="navLive">Афиша</a>
+        <a href="#scores" data-i18n="navScores">Ноты</a>
+        <a href="#about" data-i18n="navAbout">Об артисте</a>
+        <a href="#contact" data-i18n="navContact">Контакты</a>
+      </nav>
+      <button class="language-switch" id="language-switch" type="button" aria-label="Switch language">
+        <span data-lang="ru">RU</span><span data-lang="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">Композитор · Пианист · Саундпродюсер</p>
+          <h1 id="hero-title" data-i18n="artistName">Ростислав Халиков</h1>
+          <p class="hero-slogan" data-i18n="heroSlogan">Музыка, которая говорит без слов</p>
+          <a class="button button-light" href="#music" data-i18n="listenMusic">Слушать музыку</a>
+        </div>
+        <figure class="hero-portrait">
+          <img src="assets/images/IMG_9715.JPG" alt="Ростислав Халиков">
+          <figcaption>KHALIKOV</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bento section" id="overview" aria-label="Основные разделы">
+      <div class="shell bento-grid">
+        <section class="bento-card album-carousel" id="album-carousel" aria-labelledby="album-heading">
+          <div class="album-cover" id="album-covers"></div>
+          <div class="album-info">
+            <h2 class="card-kicker" id="album-heading" data-i18n="albumsTitle">Музыкальные альбомы</h2>
+            <div id="album-details" aria-live="off" aria-atomic="true"></div>
+            <button class="button button-light" type="button" id="album-listen" data-i18n="listen">Слушать</button>
+            <div class="album-controls">
+              <button type="button" data-album-step="-1" aria-label="Предыдущий альбом">←</button>
+              <span id="album-count"></span>
+              <button type="button" data-album-step="1" aria-label="Следующий альбом">→</button>
+            </div>
+          </div>
+        </section>
+        <a class="bento-card live-card" href="#live">
+          <p class="card-kicker" data-i18n="navLive">Афиша</p>
+          <h2 data-i18n="livePreviewTitle">Концертная афиша</h2>
+          <p data-i18n="livePreviewText">Следите за анонсом предстоящих концертов</p>
+          <span class="text-link" data-i18n="viewLive">Смотреть афишу →</span>
+        </a>
+        <a class="bento-card scores-card" href="#scores">
+          <p class="card-kicker" data-i18n="navScores">Ноты</p>
+          <h2 data-i18n="scoresPreviewTitle">Авторские ноты</h2>
+          <p data-i18n="scoresPreviewText">Перейти в подтверждённый каталог произведений</p>
+          <span class="text-link" data-i18n="viewScores">Открыть ноты →</span>
+        </a>
+        <a class="bento-card about-card" href="#about">
+          <p class="card-kicker" data-i18n="navAbout">Об артисте</p>
+          <h2 data-i18n="aboutPreviewTitle">Ростислав Халиков</h2>
+          <span class="text-link" data-i18n="readAbout">Узнать больше →</span>
+        </a>
+        <section class="bento-card social-card" aria-labelledby="social-title">
+          <h2 id="social-title" data-i18n="socialTitle">Соц сети</h2>
+          <div id="social-links"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section release-section" id="new-release" aria-labelledby="release-title">
+      <div class="release-poster">
+        <img src="assets/covers/Touch of Winter.jpg" alt="">
+        <div class="shell release-header">
+          <div>
+            <p class="eyebrow" data-i18n="releaseLabel">Новый релиз</p>
+            <h2 id="release-title">Touch of Winter</h2>
+          </div>
+          <button class="button release-sound" id="release-sound" type="button" aria-controls="release-audio">
+            <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span id="sound-label" data-i18n="soundOn">Включить звук</span>
+          </button>
+          <p id="release-status" role="status" data-i18n="audioUnavailable" hidden></p>
+        </div>
+      </div>
+      <audio id="release-audio" src="Touch%20of%20Winter.m4a" preload="metadata"></audio>
+    </section>
+
+    <section class="section music-section" id="music" aria-labelledby="music-title">
+      <div class="shell">
+        <header class="section-header">
+          <p class="eyebrow" data-i18n="navMusic">Музыка</p>
+          <h2 id="music-title" data-i18n="musicTitle">Музыкальный каталог</h2>
+        </header>
+        <div class="filters" id="music-filters" aria-label="Фильтр релизов"></div>
+        <div class="music-grid" id="music-grid"></div>
+        <button class="button button-dark" type="button" id="music-more" aria-controls="music-grid" aria-expanded="false" hidden>Ещё</button>
+      </div>
+    </section>
+
+    <section class="section numbers-section" id="numbers" aria-labelledby="numbers-title">
+      <div class="shell">
+        <header class="section-header">
+          <p class="eyebrow" data-i18n="numbersEyebrow">Статистика</p>
+          <h2 id="numbers-title" data-i18n="numbersTitle">Языком цифр</h2>
+        </header>
+        <div class="numbers-grid" id="numbers-grid"></div>
+      </div>
+    </section>
+
+    <section class="section live-section" id="live" aria-labelledby="live-title">
+      <div class="shell">
+        <header class="section-header">
+          <p class="eyebrow" data-i18n="navLive">Афиша</p>
+          <h2 id="live-title" data-i18n="liveTitle">Концертная афиша</h2>
+        </header>
+        <div class="live-layout">
+          <article class="live-column">
+            <h3 data-i18n="upcomingTitle">Предстоящие концерты</h3>
+            <div id="upcoming-concerts"></div>
+          </article>
+          <article class="live-column">
+            <h3 data-i18n="archiveTitle">Архив концертов</h3>
+            <div id="concert-archive"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scores-section" id="scores" aria-labelledby="scores-title">
+      <div class="shell">
+        <header class="section-header">
+          <p class="eyebrow" data-i18n="navScores">Ноты</p>
+          <h2 id="scores-title" data-i18n="scoresTitle">Авторские ноты</h2>
+        </header>
+        <div class="filters" id="score-filters" aria-label="Фильтр нот"></div>
+        <div class="scores-grid" id="scores-grid"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <figure class="about-portrait">
+          <img src="assets/images/IMG_2007.JPG" alt="Ростислав Халиков">
+        </figure>
+        <article class="about-copy">
+          <p class="eyebrow" data-i18n="navAbout">Об артисте</p>
+          <h2 id="about-title" data-i18n="artistName">Ростислав Халиков</h2>
+          <div id="about-text"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section links-section" id="links" aria-labelledby="links-title">
+      <div class="shell link-bio">
+        <img class="link-bio-avatar" src="assets/images/IMG_9715.JPG" alt="" aria-hidden="true">
+        <h2 id="links-title" data-i18n="artistName">Ростислав Халиков</h2>
+        <div class="link-bio-actions" id="link-bio-actions"></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-card">
+        <p class="eyebrow" data-i18n="navContact">Контакты</p>
+        <h2 id="contact-title" data-i18n="contactTitle">Связаться и сотрудничать</h2>
+        <p data-i18n="contactText">Контактные данные для сотрудничества уточняются.</p>
+        <div class="contact-links" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#home">KHALIKOV</a>
+        <p data-i18n="artistName">Ростислав Халиков</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#music" data-i18n="navMusic">Музыка</a>
+        <a href="#numbers" data-i18n="navNumbers">Языком цифр</a>
+        <a href="#live" data-i18n="navLive">Афиша</a>
+        <a href="#scores" data-i18n="navScores">Ноты</a>
+        <a href="#about" data-i18n="navAbout">Об артисте</a>
+        <a href="#contact" data-i18n="navContact">Контакты</a>
+      </nav>
+      <div id="footer-platforms"></div>
+      <div id="footer-social"></div>
+      <button class="footer-language" id="footer-language" type="button" data-i18n="switchLanguage">Сменить язык</button>
+    </div>
+    <div class="shell copyright" id="copyright"></div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" type="button" data-modal-close aria-label="Закрыть">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

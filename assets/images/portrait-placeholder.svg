@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Portrait placeholder">
+  <rect width="900" height="1100" fill="#292929"/>
+  <circle cx="450" cy="390" r="178" fill="#68655F"/>
+  <path d="M170 1100c20-284 129-430 280-430s260 146 280 430z" fill="#68655F"/>
+  <path d="M0 940h900v160H0z" fill="#141414" opacity=".45"/>
+  <text x="450" y="1015" fill="#F1EFE9" font-family="Georgia, serif" font-size="44" text-anchor="middle" letter-spacing="12">KHALIKOV</text>
+</svg>
